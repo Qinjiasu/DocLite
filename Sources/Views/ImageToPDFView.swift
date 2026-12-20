@@ -254,13 +254,7 @@ struct ImageToPDFView: View {
                         .foregroundStyle(Theme.muted)
                 }
                 Spacer(minLength: 4)
-                let label: String
-                if let kb = res.targetKB {
-                    label = "≤ \(SizeFormat.targetLabel(kb)) · " + (res.met ? L10n.t("Goal met") : L10n.t("Near target"))
-                } else {
-                    label = L10n.t("Original quality")
-                }
-                Text(label)
+                Text(resultTag(res))
                     .font(.system(size: 11.5, weight: .heavy))
                     .foregroundStyle(res.met ? Theme.good : Theme.gold)
                     .lineLimit(1)
@@ -295,6 +289,14 @@ struct ImageToPDFView: View {
                 .buttonStyle(.plain)
             }
         }
+    }
+
+    private func resultTag(_ res: PDFBuildResult) -> String {
+        if let kb = res.targetKB {
+            let state = res.met ? L10n.t("Goal met") : L10n.t("Near target")
+            return "≤ \(SizeFormat.targetLabel(kb)) · \(state)"
+        }
+        return L10n.t("Original quality")
     }
 
     private func metaCell(_ label: String, _ value: String) -> some View {
