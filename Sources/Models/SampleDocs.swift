@@ -470,7 +470,7 @@ enum SampleDocs {
         drawText("乙方（服务方）：演示设计工作室", x: L, y: 330, font: partyFont, color: partyColor, in: ctx)
     }
 
-    private static func contractIntro(ctx: CGContext, w: CGFloat) -> CGFloat {
+    private static func contractIntro(_ ctx: CGContext, w: CGFloat) -> CGFloat {
         let L: CGFloat = 120
         let cw: CGFloat = w - 240
         let intro = "甲乙双方本着平等、自愿、诚信的原则，就品牌视觉设计与文档整理服务事宜达成如下条款，共同遵照执行。"
@@ -478,7 +478,7 @@ enum SampleDocs {
                         font: sys(23, .medium), color: rgb("2B2F35"), in: ctx)
     }
 
-    private static func contractClauses(ctx: CGContext, startY: CGFloat, w: CGFloat) -> CGFloat {
+    private static func contractClauses(_ ctx: CGContext, startY: CGFloat, w: CGFloat) -> CGFloat {
         let L: CGFloat = 120
         let cw: CGFloat = w - 240
         let clauses: [(String, String)] = [
@@ -502,7 +502,7 @@ enum SampleDocs {
         return y
     }
 
-    private static func contractTable(ctx: CGContext, startY: CGFloat, w: CGFloat, h: CGFloat) -> CGFloat {
+    private static func contractTable(_ ctx: CGContext, startY: CGFloat, w: CGFloat, h: CGFloat) -> CGFloat {
         let L: CGFloat = 120
         let R: CGFloat = w - 120
         let cw: CGFloat = R - L
@@ -545,7 +545,7 @@ enum SampleDocs {
                         font: sys(22, .medium), color: rgb("33373D"), in: ctx)
     }
 
-    private static func contractSignatures(ctx: CGContext, startY: CGFloat, w: CGFloat, h: CGFloat) {
+    private static func contractSignatures(_ ctx: CGContext, startY: CGFloat, w: CGFloat, h: CGFloat) {
         let L: CGFloat = 120
         let sy: CGFloat = min(startY + 36, h - 280)
         let signFont = sys(23, .bold)
@@ -587,7 +587,7 @@ enum SampleDocs {
         drawSeal(ctx, cx: w / 2 + 416, cy: sy + 24, r: 86, rot: 0.16)
     }
 
-    private static func contractFooter(ctx: CGContext, w: CGFloat, h: CGFloat) {
+    private static func contractFooter(_ ctx: CGContext, w: CGFloat, h: CGFloat) {
         let L: CGFloat = 120
         let R: CGFloat = w - 120
         let cw: CGFloat = R - L
