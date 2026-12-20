@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="DocLite · 文件压缩与 PDF 工具" data-title-en="DocLite · file compression & PDF tools">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocLite · 文件压缩与 PDF 工具</title>
+<meta name="description" content="DocLite 文件压缩与 PDF 工具：照片按 200 KB / 500 KB / 1 MB / 2 MB 或自定义 KB 精准压缩，多图转标准 PDF，PDF 合并与逐页瘦身。纯本地离线，$0.99 一次买断。">
+<style>
+  :root { --bg:#F5F6F8; --card:#FFFFFF; --line:rgba(17,18,20,.08);
+          --text:#111214; --text2:#3C4048; --muted:rgba(102,107,115,.96); --accent:#1F4FD8; --accent2:#173CA8;
+          --soft:rgba(31,79,216,.10); --gold:#B07A12; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 60px; color:var(--text);
+         background:radial-gradient(900px 520px at 90% -8%, rgba(31,79,216,.14), transparent 60%),
+                    radial-gradient(720px 460px at -10% 88%, rgba(31,79,216,.08), transparent 65%), var(--bg);
+         font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+         line-height:1.72; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:44px 20px 0; }
+  .topbar { display:flex; align-items:center; gap:12px; margin-bottom:26px; }
+  .logo { width:52px; height:52px; border-radius:14px; overflow:hidden; flex:0 0 auto;
+          box-shadow:0 12px 28px -12px rgba(20,48,140,.65); }
+  .logo img { width:100%; height:100%; display:block; object-fit:cover; }
+  .brand { font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:var(--accent); font-weight:800; }
+  .sub-brand { font-size:12px; color:var(--muted); }
+  .lang { margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--text);
+          border-radius:999px; padding:6px 13px; font-size:12px; font-weight:700; cursor:pointer; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; color:var(--accent);
+           background:var(--soft); border:1px solid rgba(31,79,216,.30); border-radius:999px;
+           padding:3px 12px; margin-bottom:16px; }
+  h1 { font-size:46px; line-height:1.1; margin:0 0 10px; letter-spacing:.2px; font-weight:800; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--text2); font-size:16.5px; margin:0 0 26px; }
+  .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:26px 0; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .tile b { display:block; font-size:20px; color:var(--text); }
+  .tile span { font-size:12px; color:var(--muted); }
+  h2 { font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:34px 0 12px; font-weight:800; }
+  ul.features { list-style:none; padding:0; margin:0; }
+  ul.features li { position:relative; padding:11px 0 11px 24px; border-bottom:1px solid rgba(17,18,20,.07);
+                   font-size:14.5px; color:var(--text2); }
+  ul.features li:before { content:""; position:absolute; left:4px; top:19px; width:7px; height:7px; border-radius:50%;
+                          background:var(--accent); opacity:.85; }
+  ul.features li b { color:var(--text); font-weight:700; }
+  .note { font-size:13px; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 12px; margin:24px 0; }
+  a.card { display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:14px;
+           padding:16px 18px; margin-bottom:10px; color:var(--text); transition:border-color .15s ease; }
+  a.card:hover { border-color:rgba(31,79,216,.55); }
+  a.card strong { display:block; font-size:15px; margin-bottom:3px; }
+  a.card span { font-size:13px; color:var(--muted); }
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:16px; font-size:12.5px; color:var(--muted); }
+  footer a { color:var(--accent); text-decoration:none; font-weight:600; }
+  @media (max-width:520px) { h1 { font-size:38px; } .tiles { grid-template-columns:1fr; } }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0F1013; --card:#1A1C21; --line:rgba(243,244,246,.10);
+            --text:#F3F4F6; --text2:#D3D6DC; --muted:rgba(174,179,189,.95); --accent:#8AB0FF; --accent2:#B3CCFF;
+            --soft:rgba(138,176,255,.15); --gold:#F2B84B; }
+    body { background:radial-gradient(900px 520px at 90% -8%, rgba(138,176,255,.16), transparent 60%),
+                      radial-gradient(720px 460px at -10% 88%, rgba(138,176,255,.08), transparent 65%), var(--bg); }
+    ul.features li { border-bottom-color:rgba(243,244,246,.08); }
+    .badge { border-color:rgba(138,176,255,.36); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><img src="icon.png" alt="DocLite"></div>
+    <div>
+      <div class="brand">DocLite</div>
+      <div class="sub-brand" data-zh="文件压缩与 PDF 工具 · 纯本地离线" data-en="File compression &amp; PDF tools · on-device">文件压缩与 PDF 工具 · 纯本地离线</div>
+    </div>
+    <button class="lang" id="langBtn" type="button">EN</button>
+  </div>
+
+  <span class="badge" data-zh="iOS 17+ · $0.99 一次买断 · 无订阅 · 零广告 · 零上传" data-en="iOS 17+ · $0.99 one-time · no subscription · no ads · no uploads">iOS 17+ · $0.99 一次买断 · 无订阅 · 零广告 · 零上传</span>
+
+  <h1>Doc<span>Lite</span></h1>
+  <p class="lead" data-zh="把照片精准压到 200 KB / 500 KB / 1 MB / 2 MB 或任意自定义 KB，多图一键转成标准 PDF，再把多份 PDF 合并、逐页瘦身到指定体积。全部在你的 iPhone 本机离线完成，文件不会离开这台手机。"
+     data-en="Compress photos to 200 KB / 500 KB / 1 MB / 2 MB or any custom KB you type, turn several images into a standard multipage PDF, then merge PDFs and shrink them page by page to a target size. Everything runs on your iPhone, and your files never leave it.">把照片精准压到 200 KB / 500 KB / 1 MB / 2 MB 或任意自定义 KB，多图一键转成标准 PDF，再把多份 PDF 合并、逐页瘦身到指定体积。全部在你的 iPhone 本机离线完成，文件不会离开这台手机。</p>
+
+  <div class="tiles">
+    <div class="tile"><b>4 档</b><span data-zh="200 KB / 500 KB / 1 MB / 2 MB + Pro 自定义" data-en="200 KB / 500 KB / 1 MB / 2 MB + Pro custom">200 KB / 500 KB / 1 MB / 2 MB + Pro 自定义</span></div>
+    <div class="tile"><b>3 合 1</b><span data-zh="指定压缩 · 图片转 PDF · PDF 合并瘦身" data-en="target compress · image to PDF · merge & shrink">指定压缩 · 图片转 PDF · PDF 合并瘦身</span></div>
+    <div class="tile"><b>$0.99</b><span data-zh="一次买断 · 终身可用 · 支持家人共享" data-en="one-time · keep forever · family sharing">一次买断 · 终身可用 · 支持家人共享</span></div>
+  </div>
+
+  <h2 data-zh="能做什么" data-en="What it does">能做什么</h2>
+  <ul class="features">
+    <li data-zh="<b>指定体积压缩</b>：从相册选图，或直接点内置的 2 张高分辨示例扫描件（证件扫描件 / A4 合同页），打开首屏就能试。选 200 KB / 500 KB / 1 MB / 2 MB 档位；用 ImageIO 二分迭代 JPEG 质量，必要时等比微缩，把照片精准压到不超过目标体积；界面展示原大小 → 压缩后大小、节省 %、实际像素与 JPEG 质量，可保存到相册或系统分享文件。"
+        data-en="<b>Target-size compression</b>: pick a photo, or start right away with the two built-in high-resolution sample scans (ID scan / A4 contract). Choose 200 KB / 500 KB / 1 MB / 2 MB; ImageIO binary-searches JPEG quality and downscales only when needed so the result never exceeds your target. See original → compressed size, % saved, pixels and JPEG quality, then save to Photos or share the file."><b>指定体积压缩</b>：从相册选图，或直接点内置的 2 张高分辨示例扫描件（证件扫描件 / A4 合同页），打开首屏就能试。选 200 KB / 500 KB / 1 MB / 2 MB 档位；用 ImageIO 二分迭代 JPEG 质量，必要时等比微缩，把照片精准压到不超过目标体积；界面展示原大小 → 压缩后大小、节省 %、实际像素与 JPEG 质量，可保存到相册或系统分享文件。</li>
+    <li data-zh="<b>图片转 PDF</b>：一次多选相册图片，缩略图列表可上移 / 下移调序、删除；内置 2 页示例扫描件。支持 A4 纵向 / 原图尺寸自适应、无 / 小 / 中三档页边距，以及整份 PDF 体积上限（不限 / 500 KB / 1 MB / 2 MB）。用系统 UIGraphicsPDFRenderer 原生生成标准多页 PDF，通过系统分享面板或「存储到文件」导出。"
+        data-en="<b>Images to PDF</b>: multi-select photos, reorder or remove pages in the list; two sample pages are preloaded. Choose A4 portrait or fit-to-original, none / small / medium margins, and an overall PDF size cap (no limit / 500 KB / 1 MB / 2 MB). A standard multipage PDF is built natively with UIGraphicsPDFRenderer and exported via the share sheet or Save to Files."><b>图片转 PDF</b>：一次多选相册图片，缩略图列表可上移 / 下移调序、删除；内置 2 页示例扫描件。支持 A4 纵向 / 原图尺寸自适应、无 / 小 / 中三档页边距，以及整份 PDF 体积上限（不限 / 500 KB / 1 MB / 2 MB）。用系统 UIGraphicsPDFRenderer 原生生成标准多页 PDF，通过系统分享面板或「存储到文件」导出。</li>
+    <li data-zh="<b>PDF 合并与瘦身</b>：从「文件」导入多份本地 PDF（同时内置 2 份示例 PDF 可直接试手），可调序、删除。用 PDFKit 逐页合并成一份新标准 PDF；或做「合并并瘦身」——用 PDFKit 逐页光栅化重采样、JPEG 压缩重构 PDF，二分匹配 200 KB / 500 KB / 1 MB / 2 MB（或 Pro 自定义 KB），展示原大小 → 压缩后大小与节省 %，一键导出。"
+        data-en="<b>PDF merge &amp; shrink</b>: import several local PDFs from Files (two sample PDFs are built in to try right away), reorder or remove them. Merge page by page into one new standard PDF with PDFKit, or “Merge &amp; shrink”: rasterize each page with PDFKit, recompress as JPEG and rebuild the PDF to match 200 KB / 500 KB / 1 MB / 2 MB (or a custom Pro KB). See original → compressed size and % saved, then export."><b>PDF 合并与瘦身</b>：从「文件」导入多份本地 PDF（同时内置 2 份示例 PDF 可直接试手），可调序、删除。用 PDFKit 逐页合并成一份新标准 PDF；或做「合并并瘦身」——用 PDFKit 逐页光栅化重采样、JPEG 压缩重构 PDF，二分匹配 200 KB / 500 KB / 1 MB / 2 MB（或 Pro 自定义 KB），展示原大小 → 压缩后大小与节省 %，一键导出。</li>
+    <li data-zh="<b>免费版与 DocLite Pro</b>：免费版提供 4 档图片目标压缩（200 KB / 500 KB / 1 MB / 2 MB）、最多 3 页的图片转 PDF，以及 2 页内的基础 PDF 合并与压缩。$0.99 一次买断的 DocLite Pro（终身可用、支持家人共享）解锁自定义精确 KB（50–5000 KB）、无限页图片转 PDF、无限页 PDF 合并与逐页重采样瘦身，以及一次最多 12 张的批量压缩与导出。"
+        data-en="<b>Free plan &amp; DocLite Pro</b>: the free plan includes the four image presets (200 KB / 500 KB / 1 MB / 2 MB), image-to-PDF up to 3 pages, and basic PDF merge and compression up to 2 pages. DocLite Pro — $0.99 once, keep forever, family sharing supported — unlocks custom exact KB (50–5000 KB), unlimited image-to-PDF pages, unlimited PDF merge and page-by-page shrinking, and batch compression/export of up to 12 photos."><b>免费版与 DocLite Pro</b>：免费版提供 4 档图片目标压缩（200 KB / 500 KB / 1 MB / 2 MB）、最多 3 页的图片转 PDF，以及 2 页内的基础 PDF 合并与压缩。$0.99 一次买断的 DocLite Pro（终身可用、支持家人共享）解锁自定义精确 KB（50–5000 KB）、无限页图片转 PDF、无限页 PDF 合并与逐页重采样瘦身，以及一次最多 12 张的批量压缩与导出。</li>
+    <li data-zh="<b>出厂六件套</b>：白天 / 夜晚 / 跟随系统一键切换；简体中文与 English 即时切换；常驻 𝕏 @Qgg1688 入口；反馈邮箱 gegesuiyuan@gmail.com；纯自愿的推荐分享（绝不做分享解锁）；设置页「给 DocLite 打分」直达 App Store 评分。"
+        data-en="<b>The usual six</b>: day / night / follow-system toggle; instant Simplified Chinese and English switching; a permanent 𝕏 @Qgg1688 link; the feedback mailbox gegesuiyuan@gmail.com; purely voluntary sharing (nothing is locked behind it); and “Rate us” in Settings opening the native App Store review prompt."><b>出厂六件套</b>：白天 / 夜晚 / 跟随系统一键切换；简体中文与 English 即时切换；常驻 𝕏 @Qgg1688 入口；反馈邮箱 gegesuiyuan@gmail.com；纯自愿的推荐分享（绝不做分享解锁）；设置页「给 DocLite 打分」直达 App Store 评分。</li>
+  </ul>
+
+  <div class="note" data-zh="隐私说清楚：所有照片与 PDF 只在 iPhone 本机内存中处理，不上传任何服务器。没有账号、没有服务器、没有广告、没有分析 SDK，不收集任何数据。"
+       data-en="Privacy, plainly: every photo and PDF is processed in memory on your iPhone and is never uploaded. No account, no server, no ads, no analytics SDK, and no data collected.">隐私说清楚：所有照片与 PDF 只在 iPhone 本机内存中处理，不上传任何服务器。没有账号、没有服务器、没有广告、没有分析 SDK，不收集任何数据。</div>
+
+  <h2 data-zh="隐私与离线" data-en="Privacy &amp; offline">隐私与离线</h2>
+  <ul class="features">
+    <li data-zh="<b>零网络请求</b>：全工程没有任何联网业务代码，开着飞行模式也能使用全部功能（App Store 购买与恢复购买由系统 StoreKit 处理）。"
+        data-en="<b>Zero network calls</b>: there is no networking code in the app; every feature works in airplane mode (App Store purchase and restore are handled by StoreKit)."><b>零网络请求</b>：全工程没有任何联网业务代码，开着飞行模式也能使用全部功能（App Store 购买与恢复购买由系统 StoreKit 处理）。</li>
+    <li data-zh="<b>权限用得最少</b>：只申请相册权限——用来读取你挑选的照片，以及把压缩好的照片存回相册。导入 PDF 用系统文件选择器；没有定位、相机、麦克风、通讯录权限。"
+        data-en="<b>Minimal permissions</b>: only Photos — to read the photos you pick and to save compressed photos back to your library. PDFs are imported with the system file picker. No location, camera, microphone or contacts access."><b>权限用得最少</b>：只申请相册权限——用来读取你挑选的照片，以及把压缩好的照片存回相册。导入 PDF 用系统文件选择器；没有定位、相机、麦克风、通讯录权限。</li>
+    <li data-zh="<b>设置只在本机</b>：仅外观、语言、目标体积、评分等轻量设置保存在本机；照片与 PDF 本身不会被保存到任何服务器。"
+        data-en="<b>Settings stay on-device</b>: only lightweight settings (appearance, language, target size, rating) are stored on this iPhone; your photos and PDFs are never uploaded or stored anywhere else."><b>设置只在本机</b>：仅外观、语言、目标体积、评分等轻量设置保存在本机；照片与 PDF 本身不会被保存到任何服务器。</li>
+  </ul>
+
+  <h2 data-zh="了解更多" data-en="Learn more">了解更多</h2>
+  <a class="card" href="privacy-policy.html">
+    <strong data-zh="隐私政策" data-en="Privacy policy">隐私政策</strong>
+    <span data-zh="DocLite 收集（以及完全不收集）哪些数据" data-en="What DocLite does — and does not — collect">DocLite 收集（以及完全不收集）哪些数据</span>
+  </a>
+  <a class="card" href="support.html">
+    <strong data-zh="技术支持" data-en="Technical support">技术支持</strong>
+    <span data-zh="常见问题、导出与相册权限、Pro 购买与恢复、联系方式" data-en="FAQ: exports &amp; Photos access, Pro purchase &amp; restore, contact">常见问题、导出与相册权限、Pro 购买与恢复、联系方式</span>
+  </a>
+  <a class="card" href="https://x.com/Qgg1688">
+    <strong>𝕏 @Qgg1688</strong>
+    <span data-zh="开发者的 X，更新与新应用都在这里" data-en="The maker on X — updates and new apps">开发者的 X，更新与新应用都在这里</span>
+  </a>
+  <a class="card" href="mailto:gegesuiyuan@gmail.com">
+    <strong data-zh="反馈邮箱" data-en="Feedback email">反馈邮箱</strong>
+    <span>gegesuiyuan@gmail.com</span>
+  </a>
+
+  <footer>
+    <span data-zh="© 2026 曹相勤 · DocLite 1.0.0" data-en="© 2026 xiangqin cao · DocLite 1.0.0">© 2026 曹相勤 · DocLite 1.0.0</span> ·
+    <a href="https://x.com/Qgg1688">@Qgg1688</a> ·
+    <a href="mailto:gegesuiyuan@gmail.com">gegesuiyuan@gmail.com</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('langBtn');
+  function apply(lang) {
+    var key = lang === 'zh' ? 'data-zh' : 'data-en';
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+      var value = el.getAttribute(key);
+      if (value !== null) el.innerHTML = value;
+    });
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    var zhTitle = document.documentElement.getAttribute('data-title-zh');
+    var enTitle = document.documentElement.getAttribute('data-title-en');
+    if (zhTitle && enTitle) document.title = lang === 'zh' ? zhTitle : enTitle;
+    btn.textContent = lang === 'zh' ? 'EN' : '中文';
+    try { localStorage.setItem('doclite.lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('doclite.lang'); } catch (e) {}
+  apply(saved || 'zh');
+  btn.addEventListener('click', function () {
+    apply(document.documentElement.getAttribute('lang') === 'zh-CN' ? 'en' : 'zh');
+  });
+})();
+</script>
+</body>
+</html>
