@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "DocLite";
+"CFBundleName" = "DocLite";
+"NSPhotoLibraryUsageDescription" = "DocLite reads only the photos you pick, to compress them to a target size and turn several images into a PDF. Everything is processed on this device and never uploaded.";
+"NSPhotoLibraryAddUsageDescription" = "DocLite saves compressed photos to your photo library.";

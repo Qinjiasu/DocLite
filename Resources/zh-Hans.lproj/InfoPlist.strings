@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "DocLite - 文件压缩";
+"CFBundleName" = "DocLite";
+"NSPhotoLibraryUsageDescription" = "DocLite 需要读取你挑选的照片，用来按目标体积压缩照片、以及把多张图片合成 PDF。照片只在本机处理，不会上传到任何服务器。";
+"NSPhotoLibraryAddUsageDescription" = "DocLite 会把压缩好的照片保存到你的相册。";
